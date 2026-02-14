@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine Proposal</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffd1dc, #ff7aa2, #ff4f81);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.container {
+  max-width: 900px;
+  width: 90%;
+  position: relative;
+  z-index: 2;
+}
+
+.bear {
+  font-size: 60px;
+  animation: bounce 2s infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(42px, 6vw, 70px);
+  margin-bottom: 15px;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(255, 0, 90, 0.5);
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: clamp(16px, 2.5vw, 22px);
+  margin-bottom: 25px;
+  color: #fff0f6;
+}
+
+.closing {
+  margin-top: 30px;
+  font-size: clamp(16px, 2.5vw, 20px);
+  opacity: 0.95;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+.yes-btn {
+  padding: 18px 45px;
+  font-size: 22px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(45deg, #ff2d55, #ff5e7e);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 0 rgba(255,0,80,0.6);
+  transition: all .3s ease;
+}
+
+.yes-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 35px rgba(255,0,90,0.9);
+}
+
+.no-btn {
+  padding: 14px 30px;
+  font-size: 18px;
+  border-radius: 999px;
+  border: 2px solid white;
+  background: rgba(255,255,255,0.9);
+  color: #ff2d55;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -50px;
+  pointer-events: none;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Celebration with photo background */
+.celebration {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 5;
+  background: linear-gradient(rgba(255, 120, 160, 0.45), rgba(255, 60, 120, 0.65)), url('https://uploads.onecompiler.io/44dk3eb6t/44dk37ntb/your-photo.jpg') center/cover no-repeat;
+}
+
+.celebration h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(60px, 10vw, 110px);
+  animation: pulse 1.2s infinite;
+  color: white;
+  text-shadow: 0 6px 30px rgba(255, 0, 100, 0.6);
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.spin-emoji {
+  font-size: 70px;
+  margin: 15px 0;
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: 50%;
+  left: 50%;
+  opacity: 0.9;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container" id="mainContent">
+  <div class="bear">🐻</div>
+ <h1>Will You Be My Valentine, Prakriti :)?</h1>
+ <div class="subtitle">Yes click gara hai..</div>
+
+  <div class="button-row">
+    <button class="yes-btn" id="yesBtn">Yes ❤️</button>
+    <button class="no-btn" id="noBtn">No</button>
+  </div>
+
+  <div class="closing">
+    My cutie.
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <h2>Tha thiyo k malie .</h2>
+  <div class="spin-emoji">💖</div>
+  <p style="font-size:24px">You will always be by favourite. Happy to see us together!</p>
+</div>
+
+<!-- Music -->
+<audio id="loveMusic" preload="auto" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const heartContainer = document.body;
+let heartsRunning = true;
+
+function createHeart(){
+  if(!heartsRunning) return;
+
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = '💗';
+
+  const size = Math.random()*30 + 15;
+  heart.style.fontSize = size + 'px';
+  heart.style.left = Math.random()*100 + 'vw';
+
+  const duration = Math.random()*6 + 6;
+  heart.style.animationDuration = duration + 's';
+
+  heartContainer.appendChild(heart);
+
+  setTimeout(()=> heart.remove(), duration*1000);
+}
+
+for(let i=0;i<15;i++){
+  setInterval(createHeart, 1200);
+}
+
+// NO BUTTON RUNAWAY
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+
+const messages = [
+"Hunna yesto", 
+"Yes thicha", 
+"Jhut na bola ta",
+"Last jiddi yr timi ta",
+"Mero maya lagdina?",
+"Hera hai last choti bhani rachu"
+];
+
+let msgIndex = 0;
+
+function moveNoButton(){
+  const yesRect = yesBtn.getBoundingClientRect();
+  const noRect = noBtn.getBoundingClientRect();
+
+  let newX, newY;
+  let tries = 0;
+
+  do {
+    newX = Math.random() * (window.innerWidth - noRect.width);
+    newY = Math.random() * (window.innerHeight - noRect.height);
+    tries++;
+    if(tries > 100) break;
+  } while(
+    newX < yesRect.right &&
+    newX + noRect.width > yesRect.left &&
+    newY < yesRect.bottom &&
+    newY + noRect.height > yesRect.top
+  );
+
+  noBtn.style.position = 'fixed';
+  noBtn.style.left = newX + 'px';
+  noBtn.style.top = newY + 'px';
+
+  noBtn.textContent = messages[msgIndex % messages.length];
+  msgIndex++;
+}
+
+noBtn.addEventListener('mouseenter', moveNoButton);
+noBtn.addEventListener('click', moveNoButton);
+noBtn.addEventListener('touchstart', moveNoButton);
+
+// YES CLICK
+const celebration = document.getElementById('celebration');
+const mainContent = document.getElementById('mainContent');
+const music = document.getElementById('loveMusic');
+
+function launchConfetti(){
+  for(let i=0;i<120;i++){
+    const conf = document.createElement('div');
+    conf.className = 'confetti';
+    conf.style.background = `hsl(${Math.random()*360}, 90%, 60%)`;
+
+    const angle = Math.random()*2*Math.PI;
+    const distance = Math.random()*600 + 200;
+
+    const x = Math.cos(angle) * distance;
+    const y = Math.sin(angle) * distance;
+
+    conf.style.transform = `translate(-50%, -50%)`;
+    conf.style.transition = 'transform 1.5s ease-out, opacity 1.5s';
+
+    document.body.appendChild(conf);
+
+    setTimeout(()=>{
+      conf.style.transform = `translate(${x}px, ${y}px)`;
+      conf.style.opacity = 0;
+    },20);
+
+    setTimeout(()=> conf.remove(), 1600);
+  }
+}
+
+yesBtn.addEventListener('click', ()=>{
+  heartsRunning = false;
+  document.querySelectorAll('.heart').forEach(h=>h.remove());
+
+  mainContent.style.display = 'none';
+  celebration.style.display = 'flex';
+
+  music.currentTime = 0;
+  music.play().catch(()=>{});
+
+  launchConfetti();
+});
+
+</script>
+
+</body>
+</html>
